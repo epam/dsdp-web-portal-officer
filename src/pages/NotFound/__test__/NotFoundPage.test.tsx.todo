@@ -1,0 +1,13 @@
+import StandardLayout from 'components/Layouts/Standard';
+import { notFoundErrorProps } from 'constants/errorProps';
+import { shallow } from 'enzyme';
+import React from 'react';
+
+import NotFoundPage from '../NotFoundPage';
+
+describe('NotFoundPage', () => {
+  it('should render standardLayout with error', () => {
+    const wrapper = shallow(<NotFoundPage />);
+    expect(wrapper.find(StandardLayout).props()).toMatchObject({ error: notFoundErrorProps() });
+  });
+});

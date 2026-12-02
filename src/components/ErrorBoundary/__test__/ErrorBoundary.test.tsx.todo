@@ -1,0 +1,43 @@
+import { APP_URL_PREFIX } from 'constants/routes';
+import { shallow } from 'enzyme';
+import React from 'react';
+import ErrorLayout from '#web-components/components/Layouts/Error';
+
+import ErrorBoundary from '../ErrorBoundary';
+
+describe('ErrorBoundary', () => {
+  const t = (key: string) => key;
+  const props = {
+    t,
+    i18n: {
+      language: 'en',
+      options: { nsSeparator: ':' },
+      t,
+      getResourceBundle: vi.fn(),
+      getFixedT: vi.fn(),
+    },
+  } as never;
+
+  it('should render child if no errors occurs', () => {
+    const wrapper = shallow(<ErrorBoundary {...props}><h1>test_child</h1></ErrorBoundary>);
+    wrapper.setState({ hasError: false });
+    expect(wrapper.find('h1').text().includes('test_child')).toBeTruthy();
+  });
+  it('should render fallback error layout if error occurs', () => {
+    const wrapper = shallow(<ErrorBoundary {...props}><h1>test_child</h1></ErrorBoundary>);
+    wrapper.setState({ hasError: true });
+    expect(wrapper.find(ErrorLayout)).toBeTruthy();
+  });
+  it('should call widow.location.assign if handleBackLinkClick clicked', () => {
+    Object.defineProperty(window, 'location', {
+      value: {
+        assign: vi.fn(),
+        origin: 'someOrigin',
+      },
+    });
+    const wrapper = shallow(<ErrorBoundary {...props}><h1>test_child</h1></ErrorBoundary>);
+    wrapper.setState({ hasError: true });
+    (wrapper.instance() as ErrorBoundary).handleBackLinkClick('SomeTestPath');
+    expect(window.location.assign).toBeCalledWith(APP_URL_PREFIX.concat('SomeTestPath'));
+  });
+});

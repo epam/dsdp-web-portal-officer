@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.react.json",
+  "compilerOptions": {
+    "baseUrl": "src"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    },
+    {
+      "path": "../web-components"
+    },
+    {
+      "path": "../web-components-global"
+    }
+  ]
+}

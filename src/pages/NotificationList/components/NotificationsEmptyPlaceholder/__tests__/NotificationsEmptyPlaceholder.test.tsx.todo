@@ -1,0 +1,23 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Typography from '#web-components/components/Typography';
+import InlineButton from '#web-components/components/InlineButton';
+
+import NotificationsEmptyPlaceholder from '../NotificationsEmptyPlaceholder';
+
+vi.mock('@material-ui/core', () => ({
+  ...jest.importActual('@material-ui/core'),
+  useMediaQuery: vi.fn(),
+}));
+
+describe('NotificationsEmptyPlaceholder', () => {
+  it('should render Typography component', () => {
+    const wrapper = shallow(<NotificationsEmptyPlaceholder />);
+    expect(wrapper.find(Typography).exists()).toBeTruthy();
+  });
+
+  it('should render InlineButton component', () => {
+    const wrapper = shallow(<NotificationsEmptyPlaceholder />);
+    expect(wrapper.find(InlineButton).exists).toBeTruthy();
+  });
+});

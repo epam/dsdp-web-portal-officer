@@ -1,0 +1,23 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Button from '#web-components/components/Button';
+import EndedProcessInstanceTableAction from '../EndedProcessInstanceTableAction';
+
+describe('EndedProcessInstanceTableAction', () => {
+  const props: any = {
+    excerptId: 'id',
+  };
+
+  it('should render button', () => {
+    const wrapper = shallow(<EndedProcessInstanceTableAction {...props} />);
+    expect(wrapper.find(Button).exists()).toBeTruthy();
+  });
+
+  it('should handle handleClick', () => {
+    jest.spyOn(document, 'createElement');
+    const wrapper = shallow(<EndedProcessInstanceTableAction {...props} />);
+    const button = wrapper.find(Button);
+    button.simulate('click');
+    expect(document.createElement).toHaveBeenCalled();
+  });
+});

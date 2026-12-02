@@ -1,0 +1,86 @@
+This directory contains code ported from Redash viz-lib:
+
+  Project:  https://github.com/getredash/redash
+  Tag:      v26.3.0
+  Commit:   87af4dc6b39915a70edb14d12b35f2907d4f8b27
+  Paths:    viz-lib/src/visualizations/chart/getChartData.ts
+            viz-lib/src/visualizations/chart/getOptions.ts
+            viz-lib/src/visualizations/chart/plotly/{prepareData,prepareDefaultData,preparePieData,
+              prepareLayout,updateData,updateAxes,updateChartSize,utils}.ts
+            viz-lib/src/visualizations/chart/Renderer/initChart.ts
+            viz-lib/src/visualizations/counter/utils.ts
+            viz-lib/src/visualizations/table/utils.tsx
+            viz-lib/src/visualizations/table/getOptions.ts
+            viz-lib/src/visualizations/shared/columnUtils.ts
+            viz-lib/src/visualizations/ColorPalette.ts
+            viz-lib/src/lib/value-format.tsx
+            viz-lib/src/lib/chooseTextColorForBackground.ts
+  Tests and fixtures:
+            viz-lib/src/visualizations/chart/getChartData.test.ts (+ fixtures/getChartData)
+            viz-lib/src/visualizations/chart/plotly/prepareData.test.ts (+ fixtures/prepareData, without heatmap)
+            viz-lib/src/visualizations/chart/plotly/prepareLayout.test.ts (+ fixtures/prepareLayout)
+            viz-lib/src/visualizations/counter/utils.test.ts
+
+Changes made while porting:
+  - `moment` replaced with `luxon` (moment format strings are converted to luxon tokens, lib/dateTime.ts);
+  - `d3` (range, scale.ordinal) replaced with lodash and a local ordinal scale (preparePieData.ts);
+  - `chroma-js` replaced with a local WCAG contrast calculation (lib/chooseTextColorForBackground.ts);
+  - `plotly.js/src/lib/clean_number` replaced with a local port (chart/plotly/cleanNumber.ts,
+    plotly.js, MIT License, Copyright (c) Plotly, Inc.);
+  - `react-dom/server` and antd removed: formatters return strings, rendering is done with MUI v4;
+  - heatmap and custom chart code paths are not ported (not supported in the portal);
+  - TypeScript `any` annotations and ts-migrate comments replaced with local types where practical.
+
+Upgrade procedure: run
+  git diff v26.3.0..<new tag> -- viz-lib/src/visualizations/{chart,counter,table,shared} viz-lib/src/lib
+in the Redash repository, port the relevant changes and re-run the tests in __tests__.
+
+-------------------------------------------------------------------------------
+Redash license (BSD 2-Clause):
+
+Copyright (c) 2013-2020, Arik Fraimovich.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation and/or
+   other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-------------------------------------------------------------------------------
+plotly.js license (MIT), applies to chart/plotly/cleanNumber.ts:
+
+Copyright (c) 2021 Plotly, Inc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

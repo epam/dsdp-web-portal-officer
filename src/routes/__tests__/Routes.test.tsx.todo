@@ -1,0 +1,67 @@
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { shallow } from 'enzyme';
+import { Switch } from 'react-router';
+import ErrorPage from 'pages/Error';
+import useAuthentication from 'hooks/useAuthentication';
+import { selectOnboardingProcessStatusChecked } from 'store/onboarding';
+import Loader from 'components/Loader';
+import Routes from '../Routes';
+
+vi.mock('hooks/useAuthentication', () => vi.fn());
+vi.mock('react-redux', () => {
+  const redux = jest.importActual('react-redux');
+  return {
+    ...redux,
+    useDispatch: vi.fn(),
+    useSelector: vi.fn(),
+  };
+});
+
+vi.mock('store/onboarding', () => ({
+  selectOnboardingProcessStatusChecked: vi.fn(),
+}));
+vi.mock('react-router', () => {
+  const router = jest.importActual('react-router');
+  return {
+    ...router,
+    useRouteMatch: () => false,
+  };
+});
+
+const useAuthenticationMock = vi.mocked(useAuthentication);
+const useSelectorMock = vi.mocked(useSelector);
+const selectOnboardingProcessStatusCheckedMock = selectOnboardingProcessStatusChecked as vi.mockedFunction<
+    typeof selectOnboardingProcessStatusChecked
+>;
+
+describe('Routes', () => {
+  beforeEach(() => {
+    useSelectorMock.mockImplementation((fn) => fn());
+  });
+  it('should show loader if not initialized', () => {
+    useAuthenticationMock.mockReturnValue({ initialized: false, hasUnregisteredRealmRole: false });
+    selectOnboardingProcessStatusCheckedMock.mockReturnValue(false);
+    const routes = shallow(<Routes />);
+    expect(routes.find(Loader).prop('show')).toEqual(true);
+  });
+
+  it('should show loader if user has role unregistered', () => {
+    selectOnboardingProcessStatusCheckedMock.mockReturnValue(false);
+    useAuthenticationMock.mockReturnValue({ initialized: true, hasUnregisteredRealmRole: true });
+    const routes = shallow(<Routes />);
+    expect(routes.find(Loader).prop('show')).toEqual(true);
+  });
+
+  it('should render error layout if error is present', () => {
+    useAuthenticationMock.mockReturnValue({ initialized: true, error: {}, hasUnregisteredRealmRole: false });
+    const routes = shallow(<Routes />);
+    expect(routes.find(ErrorPage)).toHaveLength(1);
+  });
+
+  it('should render all routes', () => {
+    useAuthenticationMock.mockReturnValue({ initialized: true, hasUnregisteredRealmRole: false });
+    const routes = shallow(<Routes />);
+    expect(routes.find(Switch)).toHaveLength(1);
+  });
+});

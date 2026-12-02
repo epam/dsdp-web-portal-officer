@@ -1,0 +1,16 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import LogoLink from '#web-components/components/Navbar/components/LogoLink';
+import LinkBack from '#web-components/components/LinkBack';
+import NavbarWithNavigation from '../NavbarWithNavigation';
+
+describe('NavbarWithNavigation', () => {
+  it('should contain a link to home page', () => {
+    const wrapper = shallow(<NavbarWithNavigation linkTo="/somewhere" linkCaption="someLinkCaption" />);
+    expect(wrapper.find(LogoLink).exists()).toBeTruthy();
+  });
+  it('should contain a link to passed location', () => {
+    const wrapper = shallow(<NavbarWithNavigation linkTo="/somewhere" linkCaption="someLinkCaption" />);
+    expect(wrapper.find(LinkBack).find({ to: '/somewhere' }).exists()).toBeTruthy();
+  });
+});

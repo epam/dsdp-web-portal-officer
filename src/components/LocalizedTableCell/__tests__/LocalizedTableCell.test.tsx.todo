@@ -1,0 +1,42 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import { ColumnDefinition, ListItem } from '#web-components/types/table';
+import Typography from '#web-components/components/Typography';
+import LocalizedTableCell from '..';
+
+vi.mock('@material-ui/core', () => ({
+  ...jest.importActual('@material-ui/core'),
+  useMediaQuery: vi.fn(),
+}));
+
+describe('LocalizedTableCell', () => {
+  const mockItem = {
+    name: 'Test Item',
+    data: {
+      title: 'Test title',
+    },
+  } as ListItem;
+
+  const mockColumnDefinition = {
+    property: 'name',
+  } as ColumnDefinition;
+
+  it('renders correctly with default namespace and property path', () => {
+    const wrapper = shallow(
+      <LocalizedTableCell item={mockItem} columnDefinition={mockColumnDefinition} />,
+    );
+    expect(wrapper.find(Typography).props().children).toBe('Test Item');
+  });
+
+  it('renders correctly with custom namespace and property path', () => {
+    const wrapper = shallow(
+      <LocalizedTableCell
+        item={mockItem}
+        columnDefinition={mockColumnDefinition}
+        ns="customNS"
+        path="data.title"
+      />,
+    );
+    expect(wrapper.find(Typography).props().children).toBe('Test title');
+  });
+});

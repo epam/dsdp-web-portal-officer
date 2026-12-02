@@ -1,0 +1,28 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+
+import { ProhibitedIcon } from '#web-components/components/Icons';
+import Typography from '#web-components/components/Typography';
+import Modal from '#web-components/components/Modal/Modal';
+
+import ModalDiactivateChannel from '..';
+
+function getProps() {
+  return {
+    channel: '',
+    isOpen: true,
+    onOpenChange: () => null,
+    onSubmit: () => null,
+  };
+}
+
+describe('ModalDiactivateChannel', () => {
+  it('components should be rendered', () => {
+    const props = getProps();
+    const wrapper = shallow(<ModalDiactivateChannel {...props} />);
+
+    expect(wrapper.find(Modal)).toBeTruthy();
+    expect(wrapper.find(Typography)).toBeTruthy();
+    expect(wrapper.find(ProhibitedIcon)).toBeTruthy();
+  });
+});

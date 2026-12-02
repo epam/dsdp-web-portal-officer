@@ -1,0 +1,32 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import StandardLayoutCommon from '#web-components/components/Layouts/Standard';
+
+import StandardLayout from '../StandardLayout';
+
+vi.mock('react-redux', () => {
+  const redux = jest.importActual('react-redux');
+  return {
+    ...redux,
+    useSelector: vi.fn(),
+    useDispatch: vi.fn(),
+  };
+});
+vi.mock('react-router', () => {
+  return {
+    useLocation: vi.fn(),
+    useHistory: vi.fn(),
+  };
+});
+
+describe('StandardLayout', () => {
+  it('should render standard layout if no error is present', () => {
+    const wrapper = shallow(<StandardLayout title="title" />);
+    expect(wrapper.find(StandardLayoutCommon).exists()).toBeTruthy();
+  });
+
+  it('should not render standard layout if error is present', () => {
+    const wrapper = shallow(<StandardLayout error={{}} title="title" />);
+    expect(wrapper.find(StandardLayoutCommon).exists()).toBeFalsy();
+  });
+});

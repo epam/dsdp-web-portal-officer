@@ -1,0 +1,768 @@
+{
+  "text": {
+    "appTitle": "Officer Portal",
+    "metaTags": {
+      "title": "Digital government registries",
+      "description": "Digital government registries"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "message": "Page not found.",
+      "description": "It seems this is the wrong address, or the page has moved."
+    },
+    "forbidden": {
+      "message": "Access forbidden",
+      "description": "Please contact the administrator to check access rights.",
+      "backToStart": "Back to Login page"
+    },
+    "notification": {
+      "default": {
+        "title": "Sorry, something went wrong.",
+        "message": "Try refreshing the page."
+      },
+      "tryAgain": {
+        "message": "Please try again"
+      },
+      "tryAgainLater": {
+        "message": "Please try again later."
+      },
+      "processInstancesCount": {
+        "title": "Failed to load 'My services'"
+      },
+      "processDefinitionsCount": {
+        "title": "Failed to load 'Available services'"
+      },
+      "pendingTasksCount": {
+        "title": "Failed to load 'My tasks'"
+      },
+      "permission": {
+        "message": "You do not have the authority to work with the record containing the entered parameters"
+      },
+      "conflict": {
+        "message": "The structure of the uploaded data does not match the table structure in the database. Please check the entered records"
+      },
+      "helpButton": "Need help?",
+      "errorModal": {
+        "title": "Need technical support?",
+        "writeMail": "Email us at:",
+        "copyTraceId": "Include this information in your message:",
+        "emptyTraceId": "Error Trace ID not available.",
+        "description": "For quicker issue resolution, kindly specify the page where the error occurred and any actions taken.",
+        "thanks": "Thank you for helping us become better!",
+        "closeButton": "Close"
+      }
+    },
+    "validation": {
+      "required": "Required field",
+      "emailBlacklist": "Services are prohibited under current Ukrainian law.",
+      "CSV_VALIDATION_ERROR": "Uploaded data format doesn't match the expected database structure. Please review your entries.",
+      "LIST_SIZE_VALIDATION_ERROR": "Exceeds maximum record limit of {{max}}.",
+      "CSV_ENCODING_ERROR": "Please use CSV format with UTF-8 encoding.",
+      "CSV_PARSING_ERROR": "Mismatch in a data structure. Please verify that the uploaded CSV matches the required database format."
+    },
+    "unknown": "Unknown",
+    "supportEmail": {
+      "subject": "Error description",
+      "body": "Please provide a description of the issue below the system error details (do not edit these). Feel free to include screenshots."
+    },
+    "rateLimit": {
+      "description": "Sorry, the allowed number of executed requests has been exceeded. Please refresh the page or try again later."
+    }
+  },
+  "actions": {},
+  "components": {
+    "header": {
+      "logout": "Logout",
+      "profile": "Profile",
+      "home": "Main"
+    },
+    "table": {
+      "emptyPlaceholder": "No data",
+      "perPage": "Rows per page",
+      "pagination": "{{from}}-{{to}} of {{count}}",
+      "paginationNoCount": "Rows {{from}}-{{to}}",
+      "aria": {
+        "firstPage": "First page",
+        "lastPage": "Last page",
+        "nextPage": "Next page",
+        "prevPage": "Previous page"
+      }
+    },
+    "routerPrompt": {
+      "okText": "Leave page",
+      "cancelText": "Stay on page",
+      "text": "You have unsaved changes. Are you sure you want to leave without saving?",
+      "title": "Leave the page?"
+    },
+    "signWidget": {
+      "digitalSignatureInfoLine1": "The Registers Platform supports the ability to apply digital signatures to registry data and subsequently verify its integrity.",
+      "digitalSignatureInfoLine2": "This feature is currently implemented only for Ukraine using libraries certified by Ukrainian data protection authorities. Implementation of these functions for other regions requires adaptation according to the legal requirements of each specific region and domain.",
+      "readKeyTitle": "Choose your personal key",
+      "signDataTitle": "Sign data",
+      "organization": "Organization",
+      "rnokpp": "RNOKPP",
+      "edrpou": "EDRPOU",
+      "changeKeyButton": "Change key",
+      "signButton": "Sign data",
+      "sideBarContent": "Use only your personalized key. Seals are not accepted.",
+      "errorButtonText": "Back",
+      "qrCode": {
+        "title": "Reading a personal key",
+        "description": "Use your mobile app's scanner from a qualified electronic trust service provider to scan the QR code and follow the instructions.",
+        "timerText": "The QR code valid for",
+        "errorMessage": "QR code has expired. Please go back, update it, and try scanning again."
+      },
+      "mobile": {
+        "title": "Authentication with KEP",
+        "description": "This is a method of verifying identity using a qualified electronic signature (KEP)",
+        "buttonText":"Authenticate",
+        "titleModal":"Authentication"
+      }
+    },
+    "errorLayout": {
+      "errorTitle": "Error :(",
+      "reloadPageAndContactAdministrator": "Try refreshing the page. If the issue persists, please contact the administrator.",
+      "reloadPage": "Refresh page",
+      "smthWentWrong": "Something went wrong. Sorry for the inconvenience.",
+      "backToHome": "Back to Main page",
+      "systemErrorDescription": "System error description",
+      "traceId": "Trace ID",
+      "pageUrl": "Page URL",
+      "needHelp": "Need help?",
+      "copySystemErrorDescription": "Copy the error details and add any additional information or screenshots in your message."
+    }
+  },
+  "domains": {
+    "appSections": {
+      "processDefinition": {
+        "title": "Available services",
+        "description": "These are the services available for provision. Select a service to start providing"
+      },
+      "processActive": {
+        "title": "My services",
+        "description": "Services you are currently providing"
+      },
+      "task": {
+        "title": "My tasks",
+        "description": "Tasks awaiting execution"
+      },
+      "report": {
+        "title": "Reports",
+        "description": "Access and view reports"
+      },
+      "myNotifications": {
+        "title": "Notifications",
+        "description": "Notifications about service execution will be displayed here."
+      },
+      "cardList": {
+        "title": "Available cards"
+      },
+      "dashboards": {
+        "title": "Dashboards",
+        "description": "Analytics dashboards available for your role"
+      }
+    },
+    "user": {
+      "rnokpp": "RNOKPP",
+      "edrpou": "EDRPOU"
+    },
+    "form": {
+      "messages": {
+        "mandatoryFields": "Fields marked with * are required.",
+        "dataSavedSuccessfully": "Data saved successfully."
+      }
+    }
+  },
+  "pages": {
+    "login": {
+      "authorizeButtonLabel": "Log in to the service",
+      "sessionExpired": "Your session has expired. To return to work, please log in again."
+    },
+    "home": {
+      "title": "Welcome!"
+    },
+    "notificationList": {
+      "title": "Welcome!",
+      "emptyPlaceholder": {
+        "title": "Hello!",
+        "message": "Here, we will collect notifications about the results of service execution. In the meantime, we suggest you review the available services or check personal data and settings in the profile."
+      },
+      "notification": {
+        "newOne": "New notification",
+        "hide": "Hide",
+        "show": "Show full message",
+        "paginationNoCount": "Messages {{from}}-{{to}}"
+      }
+    },
+    "processList": {
+      "title": "Available services",
+      "description": "These are the services available for execution. The list of services depends on your position.",
+      "groups": {
+        "emptyGroupsPlaceholder": "No business processes have been modeled yet.",
+        "emptyCurrentGroupPlaceholder": "There are no available services in the group.",
+        "groupsTitle": "Groups",
+        "ungroupsTitle": "Services"
+      },
+      "list": {
+        "emptyPlaceholder": {
+          "message": "No services found available for initiation.",
+          "description": "Perhaps you have not been granted the appropriate access rights. Please contact the business process administrator."
+        }
+      }
+    },
+    "processInstancesList": {
+      "title": "My services",
+      "components": {
+        "tabs": {
+          "inProgress": "Services in progress",
+          "closed": "Provided services"
+        },
+        "table": {
+          "emptyPlaceholderActive": "No services in progress.",
+          "emptyPlaceholderEnded": "No provided services.",
+          "columns": {
+            "businessKey": "Service ID",
+            "name": "Service",
+            "status": "Execution status",
+            "endDateTime": "Completion date",
+            "result": "Execution result",
+            "startDateTime": "Start date"
+          },
+          "button": {
+            "continue": "Continue",
+            "downloadExcerpt": "Download excerpt"
+          }
+        }
+      }
+    },
+    "tasksList": {
+      "title": "My tasks",
+      "components": {
+        "tabs": {
+          "inProgress": "Tasks in progress",
+          "closed": "Completed tasks"
+        },
+        "pendingTasksTable": {
+          "emptyPlaceholder": "No tasks in progress found.",
+          "executeAction": "Execute",
+          "acceptAction": "Accept",
+          "columns": {
+            "businessKey": "Service ID",
+            "name": "Task",
+            "processDefinitionName": "Service",
+            "action": "Action",
+            "dateCreated": "Created"
+          },
+          "notification": {
+            "success": {
+              "message": "Task “{{taskName}}” has been accepted for execution."
+            },
+            "warning": {
+              "message": "Task “{{taskName}}” has been accepted for execution or completed by another employee."
+            }
+          }
+        },
+        "completedTasksTable": {
+          "emptyPlaceholder": "No completed tasks found.",
+          "columns": {
+            "businessKey": "Service ID",
+            "name": "Task",
+            "processDefinitionName": "Service",
+            "dateCreated": "Created",
+            "dateCompleted": "Completed"
+          }
+        }
+      }
+    },
+    "reportsList": {
+      "title": "Reports",
+      "description": "Access reports in Redash using your user portal's credentials.",
+      "linkText": "View reports"
+    },
+    "profile": {
+      "title": "Profile",
+      "backLinkCaption": "Return",
+      "settings": {
+        "title": "Settings",
+        "edit": "Edit",
+        "notification": "We notify about the execution of services by these contacts. No spam.",
+        "errorNotification": "Failed to get data from the server. Please refresh the page.",
+        "emailField": "Email",
+        "errorReading": "Reading error",
+        "pushMessage": "Push notifications",
+        "applicationDiia": "'Diia' application",
+        "allowMessages": "Allow notifications",
+        "turnOffMessage": "Disable notifications",
+        "email": "Email",
+        "enterEmailAddress": "Enter email address",
+        "hintEmail": "You have disabled email notifications. To stay informed about service execution, please enable email notifications.",
+        "hintEmailActive": "You will receive email notifications about service execution!",
+        "yes": "Yes, disable",
+        "no": "No, keep enabled"
+      },
+      "edit": {
+        "backToProfile": "To profile",
+        "addEmailTitle": "Add email address",
+        "editEmailTitle": "Update email address",
+        "submitButton": "Next",
+        "cancelButton": "Cancel",
+        "validation": {
+          "emailPattern": "Check the specified email address",
+          "emailMatchesCurrentOne": "The specified email address matches the current one"
+        },
+        "notifications": {
+          "activatedEmailSuccess": "Email address information successfully updated. Communication channel activated.",
+          "activatedEmailFail": "Invalid confirmation code",
+          "deactivatedEmailSuccess": "Receiving email notifications disabled."
+        },
+        "fields": {
+          "email": {
+            "label": "Email address",
+            "placeholder": "Example: test@example.com",
+            "hint": "The email address must be in the format 'test@example.com'."
+          }
+        },
+        "sidebarTitle": "Important",
+        "sidebarDescription": "We will send messages about your services to this address. No spam."
+      }
+    },
+    "confirmChannel": {
+      "backToProfile": "Back to Profile",
+      "email": {
+        "title": "Confirm your email address",
+        "sidebarDescription": "Please check your email's inbox and the 'Spam' folder.",
+        "sidebarTitle": "Please note",
+        "codeSent": "We have sent a code to {{address}}. Enter it to confirm your data.",
+        "codeInput": {
+          "label": "Verification code",
+          "placeholder": "{{number}} digits"
+        }
+      },
+      "cancelButton": "Back",
+      "sendAgain": "Resend code",
+      "sendAgainTimeoutMessage": "You can resend the code in {{time}}."
+    },
+    "task": {
+      "title": "Entering data into the registry",
+      "backLinkCaption": "To the list of tasks in progress",
+      "loaderDescription": "Please wait. Saving data takes some time.",
+      "sideBar": {
+        "saveButton": "Save entered data",
+        "saveData": "You can save your progress and return later to complete the form."
+      },
+      "notification": {
+        "success": {
+          "title": "Congratulations!",
+          "message": "Task '{{taskName}}' completed successfully!"
+        }
+      },
+      "errors": {
+        "formNotFound": {
+          "message": "Form not found",
+          "description": "Please contact the business process modeling administrator.",
+          "backLinkTitle": "To the list of tasks in progress"
+        },
+        "taskSuspended": {
+          "message": "Task is not available for execution.",
+          "description": "The provision of the service has been suspended by the administrator. Please come back later.",
+          "backLinkTitle": "To the list of tasks in progress"
+        }
+      }
+    },
+    "startForm": {
+      "backLinkCaption": "To Available services",
+      "errors": {
+        "formNotFound": {
+          "description": "Please contact the business process modeling administrator.",
+          "message": "Form not found",
+          "backLinkTitle": "To Available services"
+        },
+        "processNotFound": {
+          "description": "Please contact the business process modeling administrator.",
+          "message": "Business process not found.",
+          "backLinkTitle": "To Available services"
+        }
+      }
+    },
+    "cardList": {
+      "title": "Available cards",
+      "list": {
+        "emptyPlaceholder": {
+          "message": "No cards found available.",
+          "description": "Perhaps you have not been granted the appropriate access rights. Please contact the administrator."
+        }
+      }
+    },
+    "dashboardList": {
+      "title": "Dashboards",
+      "searchPlaceholder": "Search dashboards",
+      "empty": "No dashboards are available for your role.",
+      "emptyDescription": "Contact your administrator if you need access to analytics dashboards.",
+      "updatedAt": "Updated {{date}}",
+      "otherLanguage": "Available in: {{languages}}",
+      "languageFallback": "Not available in the selected language, shown in {{language}}",
+      "unavailable": {
+        "title": "Analytics is temporarily unavailable",
+        "description": "Technical work on the analytics service is in progress. Please try again later.",
+        "retry": "Try again"
+      }
+    },
+    "dashboard": {
+      "refresh": "Refresh",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "retrievedAt": "Data as of {{date}}",
+      "notFound": "Dashboard not found or not available",
+      "notFoundDescription": "The dashboard may have been removed, or you do not have access to it.",
+      "backToList": "Back to dashboards",
+      "truncated": "Only the first {{count}} rows are shown",
+      "unsupportedVisualization": "This visualization type is not supported in the portal",
+      "apply": "Apply",
+      "exportCsv": "Download CSV",
+      "exportXlsx": "Download Excel",
+      "exportError": "Failed to download data",
+      "exportLimit": "Only the first {{count}} rows will be exported",
+      "languageFallback": "This dashboard is not available in the selected language and is shown in {{language}}",
+      "widgetMenu": "Widget actions",
+      "loading": "Loading data…",
+      "pending": "The query is running…",
+      "noData": "No data",
+      "retry": "Try again",
+      "compatibilityTitle": "Preview: some settings of this dashboard are not supported in the portal",
+      "errors": {
+        "widget": "Failed to load data",
+        "paramValueRejected": "The parameter value is not allowed",
+        "unsafeParameter": "This widget cannot be shown in the portal because of unsafe parameter usage",
+        "timeout": "The query is taking too long. Try again later",
+        "unavailable": "Analytics is temporarily unavailable. Try again later"
+      },
+      "table": {
+        "search": "Search",
+        "displayedRows": "{{from}}–{{to}} of {{count}}"
+      },
+      "parameters": {
+        "all": "All",
+        "start": "Start",
+        "end": "End",
+        "dynamicValue": "Dynamic value",
+        "customValue": "Custom value",
+        "selectPlaceholder": "Select a value"
+      },
+      "dynamicDates": {
+        "d_now": "Today/Now",
+        "d_yesterday": "Yesterday",
+        "d_today": "Today",
+        "d_this_week": "This week",
+        "d_this_month": "This month",
+        "d_this_year": "This year",
+        "d_last_week": "Last week",
+        "d_last_month": "Last month",
+        "d_last_year": "Last year",
+        "d_last_hour": "Last hour",
+        "d_last_8_hours": "Last 8 hours",
+        "d_last_24_hours": "Last 24 hours",
+        "d_last_7_days": "Last 7 days",
+        "d_last_14_days": "Last 14 days",
+        "d_last_30_days": "Last 30 days",
+        "d_last_60_days": "Last 60 days",
+        "d_last_90_days": "Last 90 days",
+        "d_last_12_months": "Last 12 months",
+        "d_last_2_years": "Last 2 years",
+        "d_last_3_years": "Last 3 years",
+        "d_last_10_years": "Last 10 years"
+      }
+    }
+  },
+  "formRenderer": {
+    "customFormioComponents": {
+      "checkbox": {
+        "optionTrue": "Yes",
+        "optionFalse": "No"
+      },
+      "select": {
+        "noOptionsText": "No options available"
+      },
+      "day": {
+        "january": "January",
+        "february": "February",
+        "march": "March",
+        "april": "April",
+        "may": "May",
+        "june": "June",
+        "july": "July",
+        "august": "August",
+        "september": "September",
+        "october": "October",
+        "november": "November",
+        "december": "December"
+      },
+      "dateTime": {
+        "invalidDate": "Invalid date"
+      },
+      "editGrid": {
+        "add": "Add",
+        "addModalTitle": "Add data",
+        "view": "View",
+        "viewModalTitle": "View Data",
+        "save": "Save",
+        "cancel": "Cancel",
+        "edit": "Change",
+        "editModalTitle": "Edit data",
+        "delete": "Delete",
+        "deleteConfirmationTitle": "Delete this entry?",
+        "deleteConfirmationYes": "Yes, delete",
+        "deleteConfirmationNo": "No, leave",
+        "empty": "There are no entries in this table yet",
+        "perPage": "Rows per page",
+        "pagination": "{{from}}-{{to}} with {{count}}",
+        "paginationNoCount": "Lines {{from}}-{{to}}",
+        "aria": {
+          "firstPage": "First Page",
+          "lastPage": "Last Page",
+          "nextPage": "Next Page",
+          "prevPage": "Previous page"
+        },
+        "searchPlaceholder": "Enter 3 or more characters",
+        "searchLabel": "Search",
+        "searchEmptyPlaceholder": "No matches were found that satisfy the search condition",
+        "options": "Options"
+      }
+    },
+    "File is too big; it must be at most {{ size }}": "The size of the uploaded file exceeds {{ size }}. Please compress the file and try again",
+    "File is too small; it must be at least {{ size }}": "The size of the uploaded file is smaller than {{ size }}. Please upload a file of the required size",
+    "Total file size is too big; it must be at most {{ size }}": "The total size of the downloaded files exceeds {{ size }}.",
+    "Total file size is too small; it must be at least {{ size }}": "The total size of the downloaded files is smaller than {{ size }}.",
+    "File is the wrong type; it must be {{ pattern }}": "Supported {{ pattern }} formats. Please upload a supported format file",
+    "You can only select up to {{maxCount}} items.": "You can only select up to {{maxCount}} items",
+    "You must select at least {{minCount}} items.": "You must select at least {{minCount}} items",
+    "File with the same name is already uploaded": "File with the same name is already uploaded",
+    "Please save all rows": "Please save all rows before confirming",
+    "unsavedRowsError": "Please save all rows before confirming",
+    "invalidRowsError": "Please fix errors before confirming",
+    "invalidRowError": "Invalid row. Please fix or delete",
+    "alertMessageWithLabel": "{{label}}: {{message}}",
+    "alertMessage": "{{message}}",
+    "complete": "Sending completed",
+    "errorListHotkey": "Press Ctrl + Alt + X to return to the error list",
+    "errorsListNavigationMessage": "Click to go to the row with the error",
+    "submitError": "Please check the form and correct any errors before continuing",
+    "required": "Required field",
+    "unique": "Field must be unique",
+    "array": "Field must be a list",
+    "array_nonempty": "The field must not be an empty list",
+    "nonarray": "Field must not be a list",
+    "select": "The field contains an invalid selection",
+    "pattern": "The value does not match the required format {{pattern}}",
+    "minLength": "The number of characters allowed is at least {{length}}",
+    "maxLength": "Maximum number of characters is {{length}}",
+    "minWords": "The number of words allowed is at least {{length}}",
+    "maxWords": "Maximum number of words is {{length}}",
+    "min": "Valid values are at least {{min}}",
+    "max": "Valid values are no more than {{max}}",
+    "maxDate": "Dates after {{- maxDate}} are not supported",
+    "minDate": "Dates up to {{- minDate}} are not supported",
+    "maxYear": "Years after {{maxYear}} are not supported",
+    "minYear": "Years up to {{minYear}} are not supported",
+    "invalid_email": "Email address must be in the format name@mail.com",
+    "blacklist_email": "Sorry, mail services of sub-sanctioned companies mail.ru and yandex are prohibited",
+    "invalid_url": "{{field}} must be a valid URL",
+    "invalid_regex": "{{field}} does not match the required {{regex}} format",
+    "invalid_date": "{{field}} is not a valid date",
+    "invalid_day": "{{field}} is not a valid day",
+    "mask": "{{field}} does not match the required format",
+    "valueIsNotAvailable": "Forbidden value",
+    "stripe": "{{stripe}}",
+    "month": "Month",
+    "day": "Day",
+    "year": "Year",
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December",
+    "next": "next",
+    "previous": "previous",
+    "cancel": "Сancel",
+    "submit": "Save",
+    "approve": "Confirm",
+    "confirmCancel": "Are you sure you want to cancel?",
+    "saveDraftInstanceError": "Failed to save draft",
+    "saveDraftAuthError": "Failed to save draft",
+    "restoreDraftInstanceError": "Failed to restore draft",
+    "time": "Invalid time",
+    "error": "Please fix the error(s)",
+    "File Name": "File",
+    "Size": "Size",
+    "Drop files to attach,": "Drop a file here",
+    "or": "or",
+    "browse": "select it on your media",
+    "Starting upload.": "Uploading the file",
+    "APIKeyNotUniqueError": "The API key is not unique",
+    "defaultErrorMessage": "Sorry, something went wrong. Please try again",
+    "unauthorizedRequest": "Unauthorized access to the task. Please authenticate and try again.",
+    "taskCompleted": "The task has already been completed. The provision of the service has already been completed",
+    "taskNotAvailable": "The task is not available for execution",
+    "confirmModalTitle": "Please confirm the action",
+    "tooltipFileMinSize": "The value must be a positive number, with a dot as a separator in the case of decimal fractions, with units of B, KB, MB or GB (the value without a unit of measurement will be read in bytes) and not exceed the value of the «File Maximum Size»",
+    "tooltipFileMaxSize": "The value must be a positive number, separated by a dot in the case of decimal fractions, with units of B, KB, MB, or GB (a value without a unit will be read in bytes) and not exceed the default value, which set by registry administrator",
+    "tooltipFileMinTotalSize": "The value must be a positive number, with a dot as a separator in the case of decimal fractions, with measurement units of B, KB, MB or GB (the value without a measurement unit will be read in bytes) and not exceed the value of the field «Maximum total size»",
+    "tooltipFileMaxTotalSize": "The value must be a positive number, separated by a dot in the case of decimal fractions, with units of B, KB, MB, or GB (a value without a unit will be read in bytes) and not exceed the default value of set by registry administrator",
+    "moreThanMaxValueSetByAdministrator": "The maximum value set by the registry administrator has been exceeded",
+    "moreThanMaxValue": "Maximum allowed value exceeded",
+    "checkFieldFormat": "Check field format",
+    "invalidComponentValue": "We noticed an unsupported value was used. No worries, reach out to the registry administrator for a bit of help."
+  },
+  "serverMessages": {
+    "ERROR_NONE": "Executed successfully",
+    "ERROR_NOT_INITIALIZED": "The library is not initialized",
+    "ERROR_BAD_PARAMETER": "Invalid parameter",
+    "ERROR_LIBRARY_LOAD": "An error occurred when loading base libraries",
+    "ERROR_READ_SETTINGS": "An error occurred while reading parameters",
+    "ERROR_TRANSMIT_REQUEST": "An error occurred while transmitting a request to the CA server via HTTP",
+    "ERROR_MEMORY_ALLOCATION": "An error occurred while allocating memory",
+    "WARNING_END_OF_ENUM": "End of enumeration",
+    "ERROR_PROXY_NOT_AUTHORIZED": "Authentication to the proxy server failed or is not possible",
+    "ERROR_NO_GUI_DIALOGS": "Dialogue with the operator is not supported",
+    "ERROR_DOWNLOAD_FILE": "An error occurred while downloading a file from an HTTP server",
+    "ERROR_WRITE_SETTINGS": "An error occurred while writing parameters",
+    "ERROR_CANCELED_BY_GUI": "The operation was canceled by the operator",
+    "ERROR_OFFLINE_MODE": "Access to the CA server is not possible (offline mode is enabled)",
+    "ERROR_KEY_MEDIAS_FAILED": "An error occurred while working with the key media",
+    "ERROR_KEY_MEDIAS_ACCESS_FAILED": "An error occurred while accessing key media",
+    "ERROR_KEY_MEDIAS_READ_FAILED": "An error occurred while reading private key from key media",
+    "ERROR_KEY_MEDIAS_WRITE_FAILED": "An error occurred while writing private key to key media",
+    "WARNING_KEY_MEDIAS_READ_ONLY": "Key media does not support data destruction",
+    "ERROR_KEY_MEDIAS_DELETE": "An error occurred while deleting private key from key media",
+    "ERROR_KEY_MEDIAS_CLEAR": "An error occurred while clearing key media",
+    "ERROR_BAD_PRIVATE_KEY": "An error occurred while opening private key (wrong password or key is damaged)",
+    "ERROR_PKI_FORMATS_FAILED": "An error occurred while parsing or generating data (data is damaged or format is wrong)",
+    "ERROR_CSP_FAILED": "An error occurred while performing cryptographic transformations",
+    "ERROR_BAD_SIGNATURE": "Sorry, the signature did not pass validation. Please try again",
+    "ERROR_AUTH_FAILED": "An error occurred during authentication (authentication data is damaged)",
+    "ERROR_NOT_RECEIVER": "The private key owner is not in the CRL",
+    "ERROR_STORAGE_FAILED": "An error occurred when working with a file-based certificate store and lists of revoked certificates",
+    "ERROR_BAD_CERT": "The certificate is damaged or cannot be used",
+    "ERROR_CERT_NOT_FOUND": "Certificate not found",
+    "ERROR_INVALID_CERT_TIME": "The certificate or the corresponding private key has expired",
+    "ERROR_CERT_IN_CRL": "Certificate is not valid (when checking with CRL)",
+    "ERROR_BAD_CRL": "CRL is damaged",
+    "ERROR_NO_VALID_CRLS": "No valid CRLs were found (perhaps an error occurred while downloading them from the KCA server or downloading is not possible)",
+    "ERROR_GET_TIME_STAMP": "An error occurred while getting time stamp",
+    "ERROR_BAD_TSP_RESPONSE": "An error occurred while parsing the response from the TSP server",
+    "ERROR_TSP_SERVER_CERT_NOT_FOUND": "TSP server certificate not found",
+    "ERROR_TSP_SERVER_CERT_INVALID": "TSP server certificate is not valid (valid CRLs may not be found)",
+    "ERROR_GET_OCSP_STATUS": "An error occurred while trying to get the status of the certificate over the OCSP protocol",
+    "ERROR_BAD_OCSP_RESPONSE": "An error occurred while parsing the response from the OCSP server",
+    "ERROR_CERT_BAD_BY_OCSP": "Certificate is not valid (when checking with the OCSP protocol)",
+    "ERROR_OCSP_SERVER_CERT_NOT_FOUND": "OCSP server certificate not found",
+    "ERROR_OCSP_SERVER_CERT_INVALID": "OCSP server certificate is not valid (valid CRLs may not be found)",
+    "ERROR_LDAP_ERROR": "An error occurred while working with LDAP server",
+    "ERROR_SIGNATURE_EXPIRED": "The difference between the signature and the current time has exceeded the allowed interval",
+    "ERROR_SIGNATURE_DRFO_MISMATCH": "DRFO code of the signature and the user do not match",
+    "ERROR_SIGNATURE_EDRPOU_MISMATCH": "EDRPOU code of the signature and the user do not match",
+    "ERROR_SIGNATURE_NAME_MISMATCH": "Name of the signature and the user do not match",
+    "ERROR_EMPTY_DRFO": "The signature does not contain the DRFO code. Please use another signature",
+    "ERROR_EMPTY_EDRPOU": "You are authenticated as a legal entity. Please use a legal entity key to sign",
+    "ERROR_EMPTY_FULL_NAME": "Use of a seal is not supported. Please use a personalized key",
+    "ERROR_EMPTY_TIME_INFO": "The signature does not contain a time stamp",
+    "ERROR_UNKNOWN_ESEAL": "The seal is not authorized for signing",
+    "ERROR_INVALID_JWT": "The user token does not contain the necessary attributes",
+    "ERROR_NOT_EMPTY_EDRPOU": "You are authenticated as an individual. Please use an individual key to sign",
+    "ERROR_EMPTY_ALLOWED_SUBJECT": "The type of validation rules packet is not specified",
+    "ERROR_NOT_ENTREPRENEUR_SIGNATURE": "You used the key of a representative of a private entrepreneur or a legal entity. Please use your own private entrepreneur key",
+    "ERROR_EMPTY_ENTREPRENEUR_EDRPOU": "You are authenticated as an individual entrepreneur. Please use an individual entrepreneur key to sign",
+    "ERROR_MOCK_SIGN_MISMATCH": "The seal mock verification failed",
+    "ERROR_UNKNOWN": "Something went wrong",
+    "ERROR_EMPTY_TOKEN_EDRPOU": "You are authenticated as an individual. Please use an individual key to sign",
+    "ERROR_EMAIL_ADDRESS_EMPTY": "Field is reqired",
+    "ERROR_EMAIL_ADDRESS_NOT_VALID": "Please check the email address",
+    "data-factory": {
+      "error": {
+        "client-error": "Client error",
+        "header-are-missing": "Mandatory header is missing",
+        "invalid-header-value": "Invalid header value (Ceph misses value for this key)",
+        "file-not-found": "File not found",
+        "method-argument-type-mismatch": "Method argument type mismatch",
+        "authentication-failed": "Authentication failed",
+        "forbidden-operation": "Forbidden operation",
+        "jwt-expired": "JWT expired",
+        "not-found": "Not found",
+        "constraint-violation": "Data-base constraint violation",
+        "signature-violation": "Body signature violation",
+        "unsupported-media-type": "Unsupported media type",
+        "validation-error": "Variable validation error",
+        "runtime-error": "Something got wrong",
+        "third-party-service-unavailable": "Third-party service unavailable",
+        "internal-contract-violation": "Internal contract violation",
+        "timeout-error": "Kafka timeout error",
+        "file-was-changed": "File was changed",
+        "service-unavailable": "Service unavailable"
+      }
+    },
+    "file": {
+      "validation": {
+        "exception": {
+          "format": "Supported {{supportedExtensions}} formats. Please upload a supported format file",
+          "no-extension": "Filename doesn't have any extensions"
+        }
+      }
+    },
+    "process-instance": {
+      "status": {
+        "title": {
+          "pending": "Pending task execution",
+          "in-progress": "In progress",
+          "suspended": "Suspended by administrator",
+          "completed": "Service provided has been completed",
+          "externally-terminated": "Terminated by administrator",
+          "citizen-pending": "Draft",
+          "citizen-in-progress": "Under processing",
+          "citizen-suspended": "Service temporarily unavailable"
+        }
+      }
+    },
+    "user-task": {
+      "not-exists": "Task with id {{userTaskId}} does not exist",
+      "not-exists-or-completed": "Task does not exist or has already been completed",
+      "already-assigned": "Task {{userTaskId}} was accepted for execution by another employee.",
+      "authorization-error": "No access to task with id {{userTaskId}}"
+    },
+    "file-validator": {
+      "error": {
+        "title": {
+          "encoding": "Inappropriate file encoding.",
+          "max-size": "The file is too large.",
+          "extension": "Inappropriate file format.",
+          "token": "Necessary attributes have not been created in the user management system. Please contact the administrator.",
+          "form-already-exists": "The form's system name is not unique. Please enter the system name that is not used in any registry forms.",
+          "bp-already-exists": "A business process with this system name already exists."
+        },
+        "table-not-found": "Table was not found."
+      }
+    },
+    "group-validator": {
+      "error": {
+        "group": {
+          "required": "The list of groups is mandatory.",
+          "name": {
+            "required": "Group name is mandatory.",
+            "unique": "A group with this name already exists. Please enter a different name.",
+            "regex": "Group name should contain only valid characters."
+          },
+          "process-definition": {
+            "required": "Business process identifiers are required.",
+            "duplicate": "A business process can belong to only one group."
+          }
+        }
+      }
+    }
+  }
+}
